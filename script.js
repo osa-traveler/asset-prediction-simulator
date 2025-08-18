@@ -73,7 +73,7 @@ function calculate() {
                         assets.risk -= transferAmount;
                     }
                 }
-                
+            
                 // 年間を通じて月次積立と月次運用益を適用
                 for (let month = 1; month <= 12; month++) {
                     const monthlyReturn = {

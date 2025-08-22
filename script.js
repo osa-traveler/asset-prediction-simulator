@@ -160,6 +160,10 @@ function calculate() {
         });
     }
     
+    // 結果データを保存して言語切り替え時に再利用
+    window.lastYearlyData = yearlyData;
+    window.lastYears = years;
+    
     displaySummary(yearlyData[yearlyData.length - 1], years);
     displayCharts(yearlyData);
     displayYearlyTable(yearlyData);
@@ -175,32 +179,52 @@ function displaySummary(finalData, years) {
     const safeMillion = Math.round(finalData.assets.safe / 10000);
     const riskMillion = Math.round(finalData.assets.risk / 10000);
     
+    const texts = currentLanguage === 'ja' ? {
+        title: `${years}年後の資産状況`,
+        totalAssets: '総資産:',
+        cash: '　現金:',
+        safeAssets: '　安全資産:',
+        riskAssets: '　リスク資産:',
+        totalInvested: '投資総額:',
+        finalIncrease: '最終年増加額:',
+        currency: ' 万円'
+    } : {
+        title: `Asset Status After ${years} Years`,
+        totalAssets: 'Total Assets:',
+        cash: '　Cash:',
+        safeAssets: '　Safe Assets:',
+        riskAssets: '　Risk Assets:',
+        totalInvested: 'Total Invested:',
+        finalIncrease: 'Final Year Increase:',
+        currency: ' $1k'
+    };
+    
     summaryDiv.innerHTML = `
         <div class="summary-box">
-            <h3>${years}年後の資産状況</h3>
+            <h3>${texts.title}</h3>
             <div class="summary-item">
-                <span class="label">総資産:</span>
-                <span class="value large">${finalAssetMillion.toLocaleString()} 万円</span>
+                <span class="label">${texts.totalAssets}</span>
+                <span class="value large">${finalAssetMillion.toLocaleString()}${texts.currency}</span>
             </div>
             <div class="summary-item">
-                <span class="label">　現金:</span>
-                <span class="value">${cashMillion.toLocaleString()} 万円</span>
+                <span class="label">${texts.cash}</span>
+                <span class="value">${cashMillion.toLocaleString()}${texts.currency}</span>
             </div>
             <div class="summary-item">
-                <span class="label">　安全資産:</span>
-                <span class="value">${safeMillion.toLocaleString()} 万円</span>
+                <span class="label">${texts.safeAssets}</span>
+                <span class="value">${safeMillion.toLocaleString()}${texts.currency}</span>
             </div>
             <div class="summary-item">
-                <span class="label">　リスク資産:</span>
-                <span class="value">${riskMillion.toLocaleString()} 万円</span>
+                <span class="label">${texts.riskAssets}</span>
+                <span class="value">${riskMillion.toLocaleString()}${texts.currency}</span>
             </div>
             <div class="summary-item">
-                <span class="label">投資総額:</span>
-                <span class="value">${totalInvestedMillion.toLocaleString()} 万円</span>
+                <span class="label">${texts.totalInvested}</span>
+                <span class="value">${totalInvestedMillion.toLocaleString()}${texts.currency}</span>
             </div>
             <div class="summary-item">
-                <span class="label">最終年増加額:</span>
-                <span class="value profit">${assetIncreaseMillion.toLocaleString()} 万円</span>
+                <span class="label">${texts.finalIncrease}</span>
+                <span class="value profit">${assetIncreaseMillion.toLocaleString()}${texts.currency}</span>
             </div>
         </div>
     `;
@@ -209,22 +233,48 @@ function displaySummary(finalData, years) {
 function displayYearlyTable(data) {
     const tableDiv = document.getElementById('yearlyTable');
     
+    const texts = currentLanguage === 'ja' ? {
+        year: '年',
+        calendar: '西暦',
+        age: '年齢',
+        assets: '資産額 (万円)',
+        cash: '現金',
+        safeAssets: '安全資産',
+        riskAssets: 'リスク資産',
+        totalAssets: '総資産',
+        totalInvested: '投資総額<br>(万円)',
+        assetIncrease: '資産増加額<br>(万円)',
+        ageSuffix: '歳'
+    } : {
+        year: 'Year',
+        calendar: 'Calendar',
+        age: 'Age',
+        assets: 'Assets ($1k)',
+        cash: 'Cash',
+        safeAssets: 'Safe Assets',
+        riskAssets: 'Risk Assets',
+        totalAssets: 'Total Assets',
+        totalInvested: 'Total Invested<br>($1k)',
+        assetIncrease: 'Asset Increase<br>($1k)',
+        ageSuffix: ''
+    };
+    
     let tableHTML = `
         <table>
             <thead>
                 <tr>
-                    <th rowspan="2">年</th>
-                    <th rowspan="2">西暦</th>
-                    <th rowspan="2">年齢</th>
-                    <th colspan="4">資産額 (万円)</th>
-                    <th rowspan="2">投資総額<br>(万円)</th>
-                    <th rowspan="2">資産増加額<br>(万円)</th>
+                    <th rowspan="2">${texts.year}</th>
+                    <th rowspan="2">${texts.calendar}</th>
+                    <th rowspan="2">${texts.age}</th>
+                    <th colspan="4">${texts.assets}</th>
+                    <th rowspan="2">${texts.totalInvested}</th>
+                    <th rowspan="2">${texts.assetIncrease}</th>
                 </tr>
                 <tr>
-                    <th>現金</th>
-                    <th>安全資産</th>
-                    <th>リスク資産</th>
-                    <th>総資産</th>
+                    <th>${texts.cash}</th>
+                    <th>${texts.safeAssets}</th>
+                    <th>${texts.riskAssets}</th>
+                    <th>${texts.totalAssets}</th>
                 </tr>
             </thead>
             <tbody>
@@ -242,7 +292,7 @@ function displayYearlyTable(data) {
             <tr>
                 <td>${row.year}</td>
                 <td>${row.currentYear}</td>
-                <td>${row.age}歳</td>
+                <td>${row.age}${texts.ageSuffix}</td>
                 <td>${cashMillion.toLocaleString()}</td>
                 <td>${safeMillion.toLocaleString()}</td>
                 <td>${riskMillion.toLocaleString()}</td>
@@ -274,7 +324,28 @@ function displayAssetChart(data) {
         assetChart.destroy();
     }
     
-    const years = data.map(d => d.year + '年');
+    const texts = currentLanguage === 'ja' ? {
+        years: data.map(d => d.year + '年'),
+        totalAssets: '総資産',
+        riskAssets: 'リスク資産',
+        safeAssets: '安全資産',
+        cash: '現金',
+        totalInvested: '投資総額',
+        amount: '金額 (万円)',
+        yearLabel: '年数',
+        currency: '万円'
+    } : {
+        years: data.map(d => `Year ${d.year}`),
+        totalAssets: 'Total Assets',
+        riskAssets: 'Risk Assets',
+        safeAssets: 'Safe Assets',
+        cash: 'Cash',
+        totalInvested: 'Total Invested',
+        amount: 'Amount ($1k)',
+        yearLabel: 'Years', 
+        currency: '$1k'
+    };
+    
     const totalAssets = data.map(d => Math.round(d.assets.total / 10000));
     const cashAssets = data.map(d => Math.round(d.assets.cash / 10000));
     const safeAssets = data.map(d => Math.round(d.assets.safe / 10000));
@@ -284,9 +355,9 @@ function displayAssetChart(data) {
     assetChart = new Chart(ctx, {
         type: 'line',
         data: {
-            labels: years,
+            labels: texts.years,
             datasets: [{
-                label: '総資産',
+                label: texts.totalAssets,
                 data: totalAssets,
                 borderColor: 'rgb(52, 152, 219)',
                 backgroundColor: 'rgba(52, 152, 219, 0.1)',
@@ -294,7 +365,7 @@ function displayAssetChart(data) {
                 fill: false,
                 tension: 0.4
             }, {
-                label: 'リスク資産',
+                label: texts.riskAssets,
                 data: riskAssets,
                 borderColor: 'rgb(231, 76, 60)',
                 backgroundColor: 'rgba(231, 76, 60, 0.1)',
@@ -302,7 +373,7 @@ function displayAssetChart(data) {
                 fill: false,
                 tension: 0.4
             }, {
-                label: '安全資産',
+                label: texts.safeAssets,
                 data: safeAssets,
                 borderColor: 'rgb(39, 174, 96)',
                 backgroundColor: 'rgba(39, 174, 96, 0.1)',
@@ -310,7 +381,7 @@ function displayAssetChart(data) {
                 fill: false,
                 tension: 0.4
             }, {
-                label: '現金',
+                label: texts.cash,
                 data: cashAssets,
                 borderColor: 'rgb(149, 165, 166)',
                 backgroundColor: 'rgba(149, 165, 166, 0.1)',
@@ -318,7 +389,7 @@ function displayAssetChart(data) {
                 fill: false,
                 tension: 0.4
             }, {
-                label: '投資総額',
+                label: texts.totalInvested,
                 data: invested,
                 borderColor: 'rgb(155, 89, 182)',
                 backgroundColor: 'rgba(155, 89, 182, 0.1)',
@@ -340,18 +411,18 @@ function displayAssetChart(data) {
                     beginAtZero: true,
                     title: {
                         display: true,
-                        text: '金額 (万円)'
+                        text: texts.amount
                     },
                     ticks: {
                         callback: function(value) {
-                            return value.toLocaleString() + '万円';
+                            return value.toLocaleString() + texts.currency;
                         }
                     }
                 },
                 x: {
                     title: {
                         display: true,
-                        text: '年数'
+                        text: texts.yearLabel
                     }
                 }
             },
@@ -359,7 +430,7 @@ function displayAssetChart(data) {
                 tooltip: {
                     callbacks: {
                         label: function(context) {
-                            return context.dataset.label + ': ' + context.parsed.y.toLocaleString() + '万円';
+                            return context.dataset.label + ': ' + context.parsed.y.toLocaleString() + texts.currency;
                         }
                     }
                 },
@@ -401,7 +472,8 @@ function saveSettings() {
     };
     
     localStorage.setItem('assetSimulatorSettings', JSON.stringify(settings));
-    alert('設定を保存しました！');
+    const message = currentLanguage === 'ja' ? '設定を保存しました！' : 'Settings saved successfully!';
+    alert(message);
 }
 
 function loadSettings() {
@@ -436,9 +508,11 @@ function loadSettings() {
         if (settings.riskReturn) document.getElementById('riskReturn').value = settings.riskReturn;
         
         calculate();
-        alert('設定を読み込みました！');
+        const successMessage = currentLanguage === 'ja' ? '設定を読み込みました！' : 'Settings loaded successfully!';
+        alert(successMessage);
     } else {
-        alert('保存された設定がありません。');
+        const errorMessage = currentLanguage === 'ja' ? '保存された設定がありません。' : 'No saved settings found.';
+        alert(errorMessage);
     }
 }
 
@@ -476,7 +550,54 @@ function loadSavedSettingsOnStart() {
     }
 }
 
+// 言語切り替え機能
+let currentLanguage = 'en';
+
+function switchLanguage(lang) {
+    currentLanguage = lang;
+    
+    // ボタンのアクティブ状態を更新
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    document.getElementById(`lang${lang.charAt(0).toUpperCase() + lang.slice(1)}`).classList.add('active');
+    
+    // data-ja、data-enの要素を更新
+    document.querySelectorAll('[data-ja]').forEach(element => {
+        if (element.hasAttribute(`data-${lang}`)) {
+            element.textContent = element.getAttribute(`data-${lang}`);
+        }
+    });
+    
+    // リスト要素の表示切り替え
+    document.querySelectorAll('[data-ja]').forEach(element => {
+        if (element.tagName === 'UL') {
+            element.style.display = lang === 'ja' ? 'block' : 'none';
+        }
+    });
+    
+    document.querySelectorAll('[data-en]').forEach(element => {
+        if (element.tagName === 'UL') {
+            element.style.display = lang === 'en' ? 'block' : 'none';
+        }
+    });
+    
+    // 計算結果の再表示（言語が変わった場合）
+    if (window.lastYearlyData) {
+        displaySummary(window.lastYearlyData[window.lastYearlyData.length - 1], window.lastYears);
+        displayYearlyTable(window.lastYearlyData);
+        displayCharts(window.lastYearlyData);
+    }
+    
+    // 言語設定を保存
+    localStorage.setItem('assetSimulatorLanguage', lang);
+}
+
 window.onload = function() {
+    // 保存された言語設定を復元
+    const savedLanguage = localStorage.getItem('assetSimulatorLanguage') || 'en';
+    switchLanguage(savedLanguage);
+    
     loadSavedSettingsOnStart();
     calculate();
 };

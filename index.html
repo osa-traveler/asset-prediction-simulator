@@ -9,173 +9,184 @@
 </head>
 <body>
     <div class="container">
-        <h1>資産予測シミュレータ</h1>
+        <div class="language-switcher">
+            <button onclick="switchLanguage('ja')" id="langJa" class="lang-btn">日本語</button>
+            <button onclick="switchLanguage('en')" id="langEn" class="lang-btn active">English</button>
+        </div>
+        <h1 data-ja="資産予測シミュレータ" data-en="Asset Prediction Simulator">資産予測シミュレータ</h1>
         
         <div class="input-section">
-            <h2>基本設定</h2>
+            <h2 data-ja="基本設定" data-en="Basic Settings">基本設定</h2>
             <div class="input-group">
-                <label for="startYear">開始年 (西暦):</label>
+                <label for="startYear" data-ja="開始年 (西暦):" data-en="Start Year:">開始年 (西暦):</label>
                 <input type="number" id="startYear" value="2025" min="2020" max="2050">
             </div>
             
             <div class="input-group">
-                <label for="currentAge">現在の年齢:</label>
+                <label for="currentAge" data-ja="現在の年齢:" data-en="Current Age:">現在の年齢:</label>
                 <input type="number" id="currentAge" value="30" min="18" max="80">
             </div>
             
             <div class="input-group">
-                <label for="years">投資期間 (年):</label>
+                <label for="years" data-ja="投資期間 (年):" data-en="Investment Period (Years):">投資期間 (年):</label>
                 <input type="number" id="years" value="20" min="1" max="50">
             </div>
             
             <div class="input-group">
-                <label for="retirementAge">積立停止年齢:</label>
+                <label for="retirementAge" data-ja="積立停止年齢:" data-en="Investment Stop Age:">積立停止年齢:</label>
                 <input type="number" id="retirementAge" value="60" min="30" max="80">
             </div>
             
             <div class="input-group">
-                <label for="minCashRatio">最低現金比率 (%):</label>
+                <label for="minCashRatio" data-ja="最低現金比率 (%):" data-en="Minimum Cash Ratio (%):">最低現金比率 (%):</label>
                 <input type="number" id="minCashRatio" value="20" min="0" max="100" step="1">
             </div>
             
-            <h2>ポートフォリオ設定</h2>
+            <h2 data-ja="ポートフォリオ設定" data-en="Portfolio Settings">ポートフォリオ設定</h2>
             
             <div class="portfolio-section">
-                <h3>現金 (期待リターン: 0%)</h3>
+                <h3 data-ja="現金 (期待リターン: 0%)" data-en="Cash (Expected Return: 0%)">現金 (期待リターン: 0%)</h3>
                 <div class="input-row">
                     <div class="input-group">
-                        <label for="cashInitial">初期額 (万円):</label>
+                        <label for="cashInitial" data-ja="初期額 (万円):" data-en="Initial Amount ($1k):">初期額 (万円):</label>
                         <input type="number" id="cashInitial" value="50" min="0">
                     </div>
                     <div class="input-group">
-                        <label for="cashMonthly">月額積立 (万円):</label>
+                        <label for="cashMonthly" data-ja="月額積立 (万円):" data-en="Monthly Investment ($1k):">月額積立 (万円):</label>
                         <input type="number" id="cashMonthly" value="1" min="0">
                     </div>
                 </div>
             </div>
             
             <div class="portfolio-section">
-                <h3>安全資産 (債券など)</h3>
+                <h3 data-ja="安全資産 (債券など)" data-en="Safe Assets (Bonds)">安全資産 (債券など)</h3>
                 <div class="input-row">
                     <div class="input-group">
-                        <label for="safeInitial">初期額 (万円):</label>
+                        <label for="safeInitial" data-ja="初期額 (万円):" data-en="Initial Amount ($1k):">初期額 (万円):</label>
                         <input type="number" id="safeInitial" value="30" min="0">
                     </div>
                     <div class="input-group">
-                        <label for="safeMonthly">月額積立 (万円):</label>
+                        <label for="safeMonthly" data-ja="月額積立 (万円):" data-en="Monthly Investment ($1k):">月額積立 (万円):</label>
                         <input type="number" id="safeMonthly" value="2" min="0">
                     </div>
                     <div class="input-group">
-                        <label for="safeReturn">期待リターン (%):</label>
+                        <label for="safeReturn" data-ja="期待リターン (%):" data-en="Expected Return (%):">期待リターン (%):</label>
                         <input type="number" id="safeReturn" value="2.0" min="0" max="10" step="0.1">
                     </div>
                 </div>
             </div>
             
             <div class="portfolio-section">
-                <h3>リスク資産 (株式など)</h3>
+                <h3 data-ja="リスク資産 (株式など)" data-en="Risk Assets (Stocks)">リスク資産 (株式など)</h3>
                 <div class="input-row">
                     <div class="input-group">
-                        <label for="riskInitial">初期額 (万円):</label>
+                        <label for="riskInitial" data-ja="初期額 (万円):" data-en="Initial Amount ($1k):">初期額 (万円):</label>
                         <input type="number" id="riskInitial" value="20" min="0">
                     </div>
                     <div class="input-group">
-                        <label for="riskMonthly">月額積立 (万円):</label>
+                        <label for="riskMonthly" data-ja="月額積立 (万円):" data-en="Monthly Investment ($1k):">月額積立 (万円):</label>
                         <input type="number" id="riskMonthly" value="2" min="0">
                     </div>
                     <div class="input-group">
-                        <label for="riskReturn">期待リターン (%):</label>
+                        <label for="riskReturn" data-ja="期待リターン (%):" data-en="Expected Return (%):">期待リターン (%):</label>
                         <input type="number" id="riskReturn" value="7.0" min="0" max="20" step="0.1">
                     </div>
                 </div>
             </div>
             
-            <h2>取り崩し設定</h2>
+            <h2 data-ja="取り崩し設定" data-en="Withdrawal Settings">取り崩し設定</h2>
             
             <div class="withdrawal-section">
-                <h3>退職後の資産取り崩し</h3>
+                <h3 data-ja="退職後の資産取り崩し" data-en="Post-Retirement Asset Withdrawal">退職後の資産取り崩し</h3>
                 <div class="input-row">
                     <div class="input-group">
-                        <label for="withdrawalStartAge">取り崩し開始年齢:</label>
+                        <label for="withdrawalStartAge" data-ja="取り崩し開始年齢:" data-en="Withdrawal Start Age:">取り崩し開始年齢:</label>
                         <input type="number" id="withdrawalStartAge" value="60" min="50" max="80">
                     </div>
                     <div class="input-group">
-                        <label for="monthlyWithdrawal">月額取り崩し額 (万円):</label>
+                        <label for="monthlyWithdrawal" data-ja="月額取り崩し額 (万円):" data-en="Monthly Withdrawal ($1k):">月額取り崩し額 (万円):</label>
                         <input type="number" id="monthlyWithdrawal" value="25" min="0" step="0.1">
                     </div>
                 </div>
                 
                 <div class="input-row">
                     <div class="input-group">
-                        <label for="pensionStartAge">年金受給開始年齢:</label>
+                        <label for="pensionStartAge" data-ja="年金受給開始年齢:" data-en="Pension Start Age:">年金受給開始年齢:</label>
                         <input type="number" id="pensionStartAge" value="65" min="60" max="75">
                     </div>
                     <div class="input-group">
-                        <label for="monthlyPension">月額年金受給額 (万円):</label>
+                        <label for="monthlyPension" data-ja="月額年金受給額 (万円):" data-en="Monthly Pension ($1k):">月額年金受給額 (万円):</label>
                         <input type="number" id="monthlyPension" value="15" min="0" step="0.1">
                     </div>
                 </div>
             </div>
             
-            <h2>退職金設定</h2>
+            <h2 data-ja="退職金設定" data-en="Retirement Bonus Settings">退職金設定</h2>
             
             <div class="retirement-section">
-                <h3>通常退職金</h3>
+                <h3 data-ja="通常退職金" data-en="Regular Retirement Bonus">通常退職金</h3>
                 <div class="input-row">
                     <div class="input-group">
-                        <label for="retirementAge">退職金受け取り年齢:</label>
+                        <label for="retirementAge" data-ja="退職金受け取り年齢:" data-en="Retirement Bonus Age:">退職金受け取り年齢:</label>
                         <input type="number" id="retirementBonusAge" value="60" min="50" max="70">
                     </div>
                     <div class="input-group">
-                        <label for="retirementBonus">退職金額 (万円):</label>
+                        <label for="retirementBonus" data-ja="退職金額 (万円):" data-en="Retirement Bonus Amount ($1k):">退職金額 (万円):</label>
                         <input type="number" id="retirementBonus" value="2000" min="0" step="10">
                     </div>
                     <div class="input-group">
-                        <label for="retirementBonusRiskRatio">リスク資産投入率 (%):</label>
+                        <label for="retirementBonusRiskRatio" data-ja="リスク資産投入率 (%):" data-en="Risk Asset Allocation (%):">リスク資産投入率 (%):</label>
                         <input type="number" id="retirementBonusRiskRatio" value="50" min="0" max="100">
                     </div>
                 </div>
                 
-                <h3>早期退職金</h3>
+                <h3 data-ja="早期退職金" data-en="Early Retirement Bonus">早期退職金</h3>
                 <div class="input-row">
                     <div class="input-group">
-                        <label for="earlyRetirementAge">早期退職金受け取り年齢:</label>
+                        <label for="earlyRetirementAge" data-ja="早期退職金受け取り年齢:" data-en="Early Retirement Age:">早期退職金受け取り年齢:</label>
                         <input type="number" id="earlyRetirementAge" value="55" min="40" max="65">
                     </div>
                     <div class="input-group">
-                        <label for="earlyRetirementBonus">早期退職金額 (万円):</label>
+                        <label for="earlyRetirementBonus" data-ja="早期退職金額 (万円):" data-en="Early Retirement Amount ($1k):">早期退職金額 (万円):</label>
                         <input type="number" id="earlyRetirementBonus" value="2500" min="0" step="10">
                     </div>
                     <div class="input-group">
-                        <label for="earlyRetirementRiskRatio">リスク資産投入率 (%):</label>
+                        <label for="earlyRetirementRiskRatio" data-ja="リスク資産投入率 (%):" data-en="Risk Asset Allocation (%):">リスク資産投入率 (%):</label>
                         <input type="number" id="earlyRetirementRiskRatio" value="60" min="0" max="100">
                     </div>
                 </div>
             </div>
             
             <div class="button-group">
-                <button onclick="calculate()">計算実行</button>
-                <button onclick="saveSettings()" class="save-btn">設定保存</button>
-                <button onclick="loadSettings()" class="load-btn">設定読込</button>
+                <button onclick="calculate()" data-ja="計算実行" data-en="Calculate">計算実行</button>
+                <button onclick="saveSettings()" class="save-btn" data-ja="設定保存" data-en="Save Settings">設定保存</button>
+                <button onclick="loadSettings()" class="load-btn" data-ja="設定読込" data-en="Load Settings">設定読込</button>
             </div>
             
             <div class="usage-notes">
-                <h3>実用的な使い方のメモ</h3>
-                <ul>
+                <h3 data-ja="実用的な使い方のメモ" data-en="Practical Usage Notes">実用的な使い方のメモ</h3>
+                <ul data-ja>
                     <li><strong>インフレ対応:</strong> 年3%インフレ想定なら、期待リターン設定時に3%加算（例：実質4%なら名目7%で設定）</li>
                     <li><strong>税金考慮:</strong> 税引き後を想定するなら期待リターンを2-3%下方修正</li>
                     <li><strong>現金の価値:</strong> 表示は名目価値。インフレによる実質価値減少を考慮して判断</li>
                     <li><strong>リスク資産売却:</strong> 譲渡税（約20%）を考慮し、期待リターンを下方修正で対応</li>
                 </ul>
+                <ul data-en style="display:none;">
+                    <li><strong>Currency Unit:</strong> All amounts are in $1k units (e.g., "500" = $500,000)</li>
+                    <li><strong>Inflation Adjustment:</strong> For 3% inflation, add 3% to expected returns (e.g., 4% real return = 7% nominal)</li>
+                    <li><strong>Tax Consideration:</strong> For after-tax estimates, reduce expected returns by 2-3%</li>
+                    <li><strong>Cash Value:</strong> Displayed values are nominal. Consider real value decline due to inflation</li>
+                    <li><strong>Risk Asset Sales:</strong> Consider capital gains tax (~20%) by adjusting expected returns downward</li>
+                </ul>
             </div>
         </div>
         
         <div class="result-section">
-            <h2>シミュレーション結果</h2>
+            <h2 data-ja="シミュレーション結果" data-en="Simulation Results">シミュレーション結果</h2>
             <div id="summary"></div>
             
             <div class="chart-section">
-                <h3>資産推移グラフ</h3>
+                <h3 data-ja="資産推移グラフ" data-en="Asset Growth Chart">資産推移グラフ</h3>
                 <div class="chart-container">
                     <canvas id="assetChart"></canvas>
                 </div>
